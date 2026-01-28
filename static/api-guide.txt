@@ -1,0 +1,95 @@
+========================================
+GUÍA RÁPIDA DE LA API - Flask Fase 1
+========================================
+
+ENDPOINTS DISPONIBLES:
+----------------------
+
+1. Información de la API
+   GET /
+   Respuesta: JSON con información y lista de endpoints
+
+2. Listar todas las tareas
+   GET /tasks
+   Respuesta: Array de tareas en formato JSON
+
+3. Crear nueva tarea
+   POST /tasks
+   Body: {"title": "...", "description": "..."}
+   Respuesta: Tarea creada con ID
+
+4. Obtener tarea específica
+   GET /tasks/<id>
+   Ejemplo: GET /tasks/1
+   Respuesta: Tarea con el ID especificado
+
+5. Actualizar tarea
+   PUT /tasks/<id>
+   Body: {"title": "...", "description": "...", "completed": true/false}
+   Respuesta: Tarea actualizada
+
+6. Eliminar tarea
+   DELETE /tasks/<id>
+   Respuesta: Confirmación de eliminación
+
+7. Filtrar por estado
+   GET /tasks/status/<status>
+   status: "completed" o "pending"
+   Respuesta: Tareas filtradas
+
+8. Ejemplo de redirección
+   GET /redirect-example
+   Redirige a: /tasks
+
+9. Archivos estáticos
+   GET /static/<filename>
+   Ejemplo: GET /static/info.json
+
+EJEMPLOS CON CURL:
+------------------
+
+# Listar tareas
+curl http://127.0.0.1:5000/tasks
+
+# Crear tarea
+curl -X POST http://127.0.0.1:5000/tasks \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Nueva tarea", "description": "Descripción de prueba"}'
+
+# Actualizar tarea
+curl -X PUT http://127.0.0.1:5000/tasks/1 \
+  -H "Content-Type: application/json" \
+  -d '{"completed": true}'
+
+# Eliminar tarea
+curl -X DELETE http://127.0.0.1:5000/tasks/1
+
+# Obtener archivo estático
+curl http://127.0.0.1:5000/static/info.json
+
+CÓDIGOS DE RESPUESTA HTTP:
+---------------------------
+200 - OK (éxito)
+201 - Created (recurso creado)
+400 - Bad Request (datos inválidos)
+404 - Not Found (recurso no encontrado)
+405 - Method Not Allowed (método HTTP no permitido)
+500 - Internal Server Error (error del servidor)
+
+CONCEPTOS APRENDIDOS:
+---------------------
+✅ Rutas básicas con @app.route
+✅ Métodos HTTP: GET, POST, PUT, DELETE
+✅ Variables dinámicas: <int:id>, <string:status>
+✅ jsonify() para respuestas JSON
+✅ request.get_json() para leer datos
+✅ redirect() y url_for() para redirecciones
+✅ @app.errorhandler() para manejo de errores
+✅ send_from_directory() para archivos estáticos
+✅ Debug mode para desarrollo
+
+NOTAS:
+------
+- Los datos se almacenan en memoria (se pierden al reiniciar)
+- Debug mode está activo (solo para desarrollo)
+- Los archivos estáticos se sirven desde la carpeta static/

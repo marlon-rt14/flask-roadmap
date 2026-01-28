@@ -1,0 +1,30 @@
+{
+  "project": "Flask Fase 1 - API de Tareas",
+  "version": "1.0.0",
+  "description": "API REST simple para gestión de tareas sin base de datos",
+  "author": "Estudiante de Flask",
+  "concepts_covered": [
+    "Rutas y métodos HTTP",
+    "Variables dinámicas en URLs",
+    "jsonify para respuestas JSON",
+    "redirect y url_for",
+    "Manejo de errores con @app.errorhandler",
+    "Debug mode",
+    "Archivos estáticos con send_from_directory"
+  ],
+  "endpoints": {
+    "tasks": {
+      "list": "GET /tasks",
+      "create": "POST /tasks",
+      "get": "GET /tasks/<id>",
+      "update": "PUT /tasks/<id>",
+      "delete": "DELETE /tasks/<id>",
+      "filter": "GET /tasks/status/<status>"
+    }
+  },
+  "technologies": [
+    "Python 3.9+",
+    "Flask 3.1.2",
+    "python-dotenv"
+  ]
+}
